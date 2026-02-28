@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="./public/styles/output.css" rel="stylesheet">
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Doto:wght@100..900&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Gloock&family=Ibarra+Real+Nova:ital,wght@0,400..700;1,400..700&family=Mochiy+Pop+One&family=Mochiy+Pop+P+One&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <style>
+        *::-webkit-scrollbar{
+            display: none;
+        }
+        *{
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        li a{
+            position: relative;
+        }
+        li a:hover::after{
+            width: 120%;
+        }
+        li a::after{
+            content: "";
+            height: 4px;
+            width:0;
+            border-radius: 100%;
+            position: absolute;
+            background-color: red;
+            z-index: 100;
+            top: 50%;
+            left:-10%;
+            place-items: center;
+            transition: all ease-in 0.08;
+        }
+        #check{
+            position: relative;
+        }
+        #containBurgerButton #CheckLabel{
+            height: 4px;
+            width: 20px;
+            background-color: black;
+        }
+        #containBurgerButton #Check:checked > #CheckLabel{
+            background-color: red;
+        }
+        body {
+    overflow-x: hidden; /* Empêche le scroll horizontal natif */
+}
+
+.horizontal-container {
+    display: flex;
+    width: 400vw; /* 6 sections de 100vw chacune */
+    height: 100vh;
+    will-change: transform;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="bg-black">
+    <!--First page before everything just start-->
+    <!--Loading-->
+    <div id="loader" class="fixed inset-0 z-10003 h-screen w-full hidden items-center justify-center bg-[#000000]">
+        <!--Section texte-->        
+            <label id="loadertext" class="text-red-700 font-Doto text-2xl">Hello world</label>
+    </div>
+    <!--Cursor-->
+    <div id="custom-cursor" class="fixed top-0 left-0 w-4 h-4 bg-red-600 rounded-full pointer-events-none z-10001 mix-blend-difference hidden md:block"></div>
+    <div id="cursor-follower" class="fixed top-0 left-0 w-8 h-8 border border-[#ffffff] rounded-full pointer-events-none z-10000 hidden md:block"></div>
+    <!--First Page -->
+    <div class="hidden md:h-[86vh] w-screen bg-black text-white md:flex justify-center items-center pt-2" style="font-family: 'Ibarra Real Nova',sans-serif">
+        <!--Header
+        <div class="h-16.5 w-full grid grid-cols-2 p-4 top-0 left-0 right-0" >
+            <a href="" class="text-3xl px-2">Portfolio<span class="text-red-700 text-3xl">.</span></a>
+            <nav class="hidden md:flex justify-end items-center gap-4 h-full font-Montserrat px-2">
+                <ul class="flex justify-between items-center gap-4 text-xl">
+                    <li><a href="#" class="">About</a></li>
+                    <li><a href="#">Work</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        -->
+        <!--Section texte
+        <div class="justify-center items-center h-100 w-full text-center p-5 hidden">
+            <h1 class="text-3xl md:text-5xl">Lorem ipsum dolor sit, amet consectetur adipisicing <br> elit. Quod dolorem amet enim odit maxime<br> repellat nesciunt sint odio saepe, omnis<br> voluptates dolores libero a eos.</h1>
+        </div>
+        -->
+        <!--Section image-->
+        <div class="flex justify-center items-center xl:h-screen mb-2 w-full z-1000">
+            <img src="./public/illustrations/6674430_3399121.svg" alt="" srcset="" class="object-contain h-[98%] w-[98%]">
+        </div>
+    </div>
+    <!--Second Section-->
+    <header class="h-16.5 w-[98%] mx-auto rounded-4xl bg-[whitesmoke] mb-5 flex justify-between items-center px-2 sticky top-2 z-900">
+        <!--MenuBurger-->
+        <div class="h-13 w-13 rounded-full bg-[#D9D9D9] flex justify-center items-center">
+            <div class="h-6 w-6 justify-center items-center" id="containBurgerButton">
+                <img src="./public/icons/menu-burger.svg" alt="" srcset="">
+            </div>
+        </div>
+        <!--Book a call-->
+        <div class="w-40 h-13 rounded-4xl bg-[#D9D9D9] flex justify-between items-center px-1 pl-4">
+            <div class=" font-Montserrat">
+                <h1 class="">Book a call</h1>
+            </div>
+            <div class="h-11 w-11 bg-[#ffffff] rounded-full flex justify-center items-center">
+                <img src="./public/icons/whatsapp-icon.svg" alt="" class="h-5 w-5">
+            </div>
+        </div>
+    </header>
+    <div id="content" class="h-[50vh] md:h-[98vh] w-full font-Dela flex flex-col justify-center items-center text-center gap-5 pt-5 relative p-5">
+        <h1 class="text-[30px] md:text-[70px] bg-clip-text text-white">i’m antoine <span class="text-yellow-400">KONKA</span><br class=""> and i <span class="text-green-500 magnet">Design</span> aesthetic<br> <span class="text-red-600 magnet">websites</span> that inspire<br> <span class="text-gray-600 magnet">people.</span></h1>
+        <a href="" class="w-55 h-12 bg-white bg-transparent rounded-4xl mx-auto flex justify-center items-center gap-2"> Download my CV</a>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" class="h-15 w-15 absolute bottom-4 right-8 hidden"><path d="M480 210H312.4L430.9 91.5l-42.4-42.4L270 167.6V0h-60v167.6L91.5 49.1 49.1 91.5 167.6 210H0v60h167.6L49.1 388.5l42.4 42.4L210 312.4V480h60V312.4l118.5 118.5 42.4-42.4L312.4 270H480v-60z" fill="#ffffff"></path></svg>
+        <!---->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" class="h-15 w-15 absolute top-4 left-8 hidden"><path d="M480 210H352l110.9-64-30-52L322 158l64-110.8-52-30L270 128V0h-60v128L146 17.2l-52 30L158 158 47.2 94l-30 52L128 210H0v60h128L17.2 334l30 52L158 322 94 432.9l52 30L210 352v128h60V352l64 110.9 52-30L322 322l110.9 64 30-52L352 270h128v-60z" fill="#808"></path></svg>
+    </div>
+    <!--Projet Experience etc.....-->
+    <div class="h-[40vh] md:h-[85vh] w-full font-Dela  pt-5 grid grid-cols-4 grid-rows-4 gap-4 p-8">
+        <div class="col-span-2 row-span-2 bg-white rounded-xl flex flex-col justify-center items-center text-center">
+            <h1 class="text-6xl">2+</h1>
+            <p class="">Year Experience</p>
+        </div>
+        <div class="col-span-2 row-span-4 col-start-3 bg-red-600 rounded-xl flex flex-col justify-center items-center text-center">
+
+        </div>
+        <div class="col-span-2 row-span-2 row-start-3 bg-green-600 text-white rounded-xl flex flex-col justify-center items-center text-center">
+            <h1 class="text-6xl">5+</h1>
+            <p class="">Complete Project</p>
+        </div>
+    </div>
+    <!--About me-->
+    <div class="h-[10vh] w-full text-center font-Dela text-white text-5xl md:text-6xl my-4">ABOUT ME</div>
+    <div class="h-[90vh] w-full flex flex-col md:flex-row justify-center items-center md:justify-between md:items-center realtive">
+
+        <div class="h-[50%] w-full md:h-full md:w-[50%] flex justify-center items-center p-3">
+            <img src="./public/illustrations/58555745_9459393.svg" alt="" class="h-[90%] w-[90%] magnet" id="photoDeProfil">
+        </div>
+
+        <div class="h-[50%] w-full md:h-full md:w-[50%] flex justify-center items-center p-3 text-xl md:text-3xl text-white font-Mochy text-center md:text-start">
+           <h1 class="">Hi i'm <span class="text-blue-400">KONKA Kokou antoine Samuel</span> etudiant en parours <span class="">Genie Logiciel</span> a <span class="text-red-500">ESGIS TOGO </span>passionne par la technologie l'art,le design et l'experience utilisateur je sus actuellement une formation afin de devenir un developpeur FullSatck <span class="text-green-600 relative" id="hoverSpring">Spring Boot</span> en Backend <span class="hoverAngular">Spring Boot</span> et <span class="text-orange-500">Angular</span>pour le Front-End</h1>
+            <img src="./public/icons/spring.svg" alt="" class="absolute z-200 border-2 rounded-full bg-white opacity-0" id="springLogo">
+        </div>
+         
+    </div>
+    <!--Mes Projets-->
+    <div class="h-[20vh] w-full text-center font-Dela text-6xl mt-4 bg-white text-black">MES PROJETS</div>
+    <div class="h-screen w-full flex justify-center items-center bg-white">
+        <div class="w-[99%] h-[98%] grid grid-col-2 gap-2">
+            <!--Jeanne Cake-->
+            <div class=" bg-[whitesmoke] flex flex-col justify-between items-center col-span-1">
+                <img src="" alt="" class="">
+                <section class=""></section>
+            </div>
+            <!--Take a note-->
+            <div class=" bg-[whitesmoke] flex flex-col justify-between items-center col-span-1">
+                <img src="" alt="" class="">
+                <section class=""></section>
+            </div>
+        </div>
+    </div>
+    <!--Sections Comepetences avec defilement horizontal-->
+    <div id="horizontal-wrapper">
+        <div class="horizontal-container">
+            <!--HTML/CSS-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/spring.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">HTML/CSS</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#SpringBoot</button><button class="btn">#Java</button>
+                    </div>
+                </div>
+            </section>
+            <!--Tailwindcss/Bootstrap-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/angular.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">Tailwindcss/Bootstrap</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            <!--MySQL/MongoDB-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/angular.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">MySQL/MongoDB</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            <!--Spring Boot-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/spring.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">Spring Boot</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            <!--React-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/spring.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">React</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            <!--Angular-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/spring.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">Angular</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            <!--Canva/Photoshop-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/spring.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">Canva/Photoshop</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            <!--Illustrator/Afinity-->
+            <section class="sectionCompetence h-[50vh] md:h-screen w-screen shrink-0 bg-black flex items-center px-10 relative overflow-hidden">
+                <img src="./public/icons/spring.svg" alt="" class="h-85 w-85 absolute opacity-10 right-10">
+                <div class="w-1/2 text-white z-10">
+                    <h1 class="font-Dela text-5xl mb-4">Illustrator/Afinity</h1>
+                    <p class="font-Montserrat text-3xl typewriter-text min-h-30"></p>
+                    <div class="flex gap-2 mt-6 opacity-0 btn-container">
+                        <button class="btn">#Angular</button><button class="btn">#TypeScript</button>
+                    </div>
+                </div>
+            </section>
+            </div>
+        </div>
+        <!--Section Parcours-->
+        <div class="h-screen bg-white">
+
+        </div>
+    
+</body>
+<!--Script-->
+<script src="./public/scripts/G_Sap.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/TextPlugin.min.js"></script>
+</html>

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+        @theme{
+            --font-Montserrat:"Montserrat",sans-serif;
+            --font-Gloock:"Gloock",sans-serif;
+            --font-IbarraRealNova:" Ibarra Real Nova",sans-serif;
+            --font-Doto:"Doto",sans-serif;
+            --font-Mochy:"Mochiy Pop P One",sans-serif;
+            --font-Dela:"Dela Gothic One",sans-serif;
+        }
